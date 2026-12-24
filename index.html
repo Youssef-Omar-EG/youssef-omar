@@ -79,6 +79,13 @@ a{color:var(--navy)}
 .svc .price{color:var(--navy);font-weight:700;white-space:nowrap;font-size:19px;letter-spacing:1px}
 .svc-note{color:var(--gray);font-size:15px;margin-top:22px;line-height:1.85}
 
+
+.svc li.lead{display:block;border:1px solid var(--navy);border-radius:12px;padding:22px 24px;margin:0 0 20px}
+.svc .lead-top{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
+.svc .lead-top h3{font-size:1.15rem}
+.svc .lead .price{font-size:23px}
+.svc .lead-detail{color:var(--gray);font-size:15px;margin:10px 0 0;line-height:1.8}
+
 /* projects */
 .proj{padding:20px 0;border-bottom:1px solid var(--line)}
 .proj:last-child{border-bottom:0;padding-bottom:0}
@@ -108,6 +115,12 @@ footer{padding:44px 0 56px;border-top:1px solid var(--line);color:var(--gray);fo
   .svc li{font-size:16px}
   .svc .price{font-size:15px}
 }
+
+@media (max-width:520px){
+  .svc li.lead{padding:18px 20px}
+  .svc .lead .price{font-size:18px}
+}
+
 </style>
 </head>
 <body>
@@ -187,7 +200,7 @@ footer{padding:44px 0 56px;border-top:1px solid var(--line);color:var(--gray);fo
       <p class="meta">نبذة تعريفية · ١٠٠ كلمة</p>
       <p class="note">الفكرة: قرّبت بين حاجتين بعيدين — الوقوف على حرف الحوض والكتابة — وطلعت من الاتنين سبب واحد، بدل ما أعدد مهارات.</p>
       <div class="body-text">
-        <p>اسمي يوسف عمر خطاب علي. عندي ٢٠ سنة. وبدرس علوم رياضة في جامعة السويس.</p>
+        <p>اسمي يوسف عمر خطاب علي. عندي ٢٠ سنة.</p>
         <p>بدرّب سباحة. ولما بقف على حرف الحوض، اللي قدامي مش محتاج يعرف إني فاهم. محتاج يطمن. والكلام مش بيطمن حد، عشان كده بقف قصاده وأعمله.</p>
         <p>الكتابة فيها حاجة من ده. القارئ مش هيكمل لأني بكتب كويس، هيكمل لأن في سطر خلاه عايز يعرف الباقي. أو مش هيكمل، وده بيحصل كتير.</p>
         <p>بكتب بالمصري. بالفصحى ببان حد تاني، وده مش هيفيد حد.</p>
@@ -204,13 +217,19 @@ footer{padding:44px 0 56px;border-top:1px solid var(--line);color:var(--gray);fo
   <div class="wrap">
     <h2>الخدمات والأسعار</h2>
     <ul class="svc">
-      <li><span>بوست أو سكريبت سوشيال ميديا</span><span class="price">١٥٠ جنيه</span></li>
-      <li><span>ترجمة ٣٠٠ كلمة</span><span class="price">١٠٠ جنيه</span></li>
-      <li><span>سيرة ذاتية عربية أو إنجليزية</span><span class="price">١٠٠ جنيه</span></li>
-      <li><span>تنسيق مستند أو عرض تقديمي</span><span class="price">١٥٠ جنيه</span></li>
-      <li><span>جدول Excel منظم</span><span class="price">١٥٠ جنيه</span></li>
+      <li class="lead">
+        <div class="lead-top">
+          <h3>سيرة ذاتية</h3>
+          <span class="price">٢٥٠ جنيه</span>
+        </div>
+        <p class="lead-detail">مبنية على إعلان الوظيفة نفسه، مع فحص إنها اتقرأت في نظام الفرز، وتسليم خلال ٢٤ ساعة.</p>
+      </li>
+      <li><span>تنسيق وتنظيف مستندات — لحد ١٠ صفحات، و١٥ جنيه لكل صفحة زيادة</span><span class="price">١٥٠ جنيه</span></li>
+      <li><span>شيت Excel — ٤٠٠ جنيه للوحة مؤشرات بمعادلات ورسم بياني</span><span class="price">٢٥٠ جنيه</span></li>
+      <li><span>بوستات سوشيال ميديا — باكدج ٥ بوستات</span><span class="price">٤٥٠ جنيه</span></li>
+      <li><span>ترجمة عربي ↔ إنجليزي — لكل ٣٠٠ كلمة</span><span class="price">١٥٠ جنيه</span></li>
     </ul>
-    <p class="svc-note">الأسعار بالجنيه المصري. التسليم من ٢٤ لـ٤٨ ساعة، وتعديلات مجانية لحد ما يرضى.<br>السعر على النتيجة، مش على عدد الكلمات.</p>
+    <p class="svc-note">الأسعار بالجنيه المصري. التسليم من ٢٤ لـ٤٨ ساعة، وتعديلات مجانية لحد ما يرضى.</p>
   </div>
 </section>
 
