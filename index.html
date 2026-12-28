@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>يوسف عمر — كتابة عربية وأدوات ويب</title>
-<meta name="description" content="يوسف عمر: أكتب محتوى عربي، وأبني أدوات عربية شغّالة على الويب. نماذج كتابة، خدمات بأسعار معلنة، ومشاريع.">
-<meta property="og:title" content="يوسف عمر — كتابة عربية وأدوات ويب">
-<meta property="og:description" content="أكتب محتوى عربي، وأبني أدوات عربية شغّالة على الويب.">
+<title>يوسف عمر | سكريبتات ومحتوى لأصحاب القنوات وصناع المحتوى</title>
+<meta name="description" content="يوسف عمر: أكتب سكريبتات ومحتوى لأصحاب القنوات وصناع المحتوى. إعلاني ووثائقي وسوشيال. كل نموذج مكتوب جنبه حالته، وأول خمس أسطر بتشوفها قبل أي فلوس.">
+<meta property="og:title" content="يوسف عمر | كاتب سكريبتات لأصحاب القنوات وصناع المحتوى">
+<meta property="og:description" content="الفيديو بيقف عند التانية التالتة. والبوست بيتقفل بعد أول سطر. نفس المشكلة.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,13 @@
   --ink:#1b2430;
   --gray:#5c6573;
   --line:#e5e7eb;
+  --soft:#f6f7f9;
   --wa:#25d366;
+  --amber:#8a5a00;
+  --amber-bg:#fdf4e3;
+  --gray-bg:#eef0f3;
+  --green:#0e6b3d;
+  --green-bg:#e8f5ee;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -28,17 +34,33 @@ body{
   font-size:17px;line-height:1.9;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
-.wrap{max-width:760px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:Tajawal,"IBM Plex Sans Arabic",sans-serif;color:var(--navy);font-weight:700;line-height:1.35;margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:Tajawal,"IBM Plex Sans Arabic",sans-serif;color:var(--navy);font-weight:700;line-height:1.35;margin:0}
 p{margin:0 0 14px}
 p:last-child{margin-bottom:0}
 a{color:var(--navy)}
 
+/* top bar */
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);z-index:9}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px}
+.brand{font-family:Tajawal,sans-serif;font-weight:700;color:var(--navy);font-size:17px;letter-spacing:.5px;text-decoration:none}
+.top-right{display:flex;align-items:center;gap:20px}
+.nav{display:flex;gap:18px}
+.nav a{color:var(--gray);text-decoration:none;font-size:15px}
+.nav a:hover{color:var(--navy)}
+.top .btn{padding:8px 16px;font-size:14px}
+
 /* hero */
-.hero{padding:104px 0 80px}
-.hero h1{font-size:clamp(2.4rem,7vw,3.6rem);letter-spacing:-.5px}
-.tagline{font-size:19px;color:var(--gray);max-width:33rem;margin:18px 0 0}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.hero{padding:76px 0 64px}
+.eyebrow{font-size:14px;color:var(--gray);letter-spacing:.3px;margin:0 0 18px}
+.hero h1{font-size:clamp(1.9rem,5.2vw,3.1rem);letter-spacing:-.4px;max-width:24ch}
+.lead{font-size:19.5px;color:#33404f;max-width:36rem;margin:22px 0 0;line-height:1.85}
+.facts{display:flex;flex-wrap:wrap;gap:0;margin:30px 0 0;font-size:14.5px;color:var(--gray)}
+.facts span{padding:0 14px;border-left:1px solid var(--line)}
+.facts span:first-child{padding-right:0}
+.facts span:last-child{border-left:0}
+.facts b{color:var(--navy);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .btn{
   display:inline-block;padding:13px 28px;border-radius:8px;border:1.5px solid var(--navy);
   color:var(--navy);background:#fff;text-decoration:none;font-weight:500;font-size:16px;
@@ -47,209 +69,602 @@ a{color:var(--navy)}
 .btn:hover{background:var(--navy);color:#fff}
 .btn-wa{background:var(--wa);border-color:var(--wa);color:#08331b;font-weight:600}
 .btn-wa:hover{background:#1fbf5b;border-color:#1fbf5b;color:#08331b}
+.micro{font-size:15px;color:var(--gray);margin:22px 0 0;line-height:1.85;max-width:38rem;border-right:2px solid var(--line);padding-right:14px}
 
 /* sections */
-.sec{padding:60px 0;border-top:1px solid var(--line)}
-.sec > h2{font-size:1.45rem;margin-bottom:30px}
+.sec{padding:58px 0;border-top:1px solid var(--line)}
+.sec > .wrap > h2{font-size:1.5rem;margin-bottom:14px}
+.sec-intro{color:var(--gray);font-size:15.5px;line-height:1.85;max-width:40rem;margin-bottom:34px}
+.grp{margin:0 0 40px}
+.grp > h3{font-size:1.05rem;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--navy);display:inline-block}
+.grp-note{font-size:14.5px;color:var(--gray);margin:-8px 0 18px}
 
-/* sample cards */
-.card{border:1px solid var(--line);border-radius:12px;padding:30px;margin-bottom:22px}
-.card h3{font-size:1.15rem}
-.meta{color:var(--gray);font-size:14px;margin:6px 0 0;line-height:1.7}
-.note{
-  color:var(--gray);font-size:14px;line-height:1.85;
-  border-right:2px solid var(--line);padding-right:14px;margin:18px 0 24px;
-}
+/* case card */
+.case{border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:22px;background:#fff}
+.case-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin-bottom:6px}
+.case-head h4{font-size:1.2rem}
+.chip{font-size:12.5px;padding:3px 11px;border-radius:99px;white-space:nowrap;font-weight:500;line-height:1.7}
+.chip-real{background:var(--amber-bg);color:var(--amber)}
+.chip-spec{background:#eef1f5;color:#374151;border:1px solid #c9d0da;font-weight:600}
+.chip-live{background:var(--green-bg);color:var(--green)}
+.case-meta{font-size:13.5px;color:var(--gray);margin:0 0 20px}
+dl.k{display:block;margin:0 0 20px}
+dl.k dt{font-size:13px;color:var(--gray);margin:0 0 2px;font-weight:500}
+dl.k dd{margin:0 0 14px;font-size:16px;line-height:1.85}
+dl.k dd:last-child{margin-bottom:0}
+.role{font-size:14.5px;color:var(--gray);line-height:1.85;margin:18px 0 0;padding-top:16px;border-top:1px dashed var(--line)}
+.role b{color:var(--navy);font-weight:600}
+.role.spec{background:#f7f8fa;border:1px solid #e1e5eb;border-right:3px solid #6b7280;border-radius:8px;padding:14px 16px;margin-top:18px;color:#374151;font-size:14.5px}
+
+/* AV script table */
+.av{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 6px}
+.av-head{display:grid;grid-template-columns:88px 1fr;background:var(--soft);font-size:12.5px;color:var(--gray);letter-spacing:.3px}
+.av-head div{padding:9px 14px}
+.av-row{display:grid;grid-template-columns:88px 1fr;border-top:1px solid var(--line)}
+.av-n{padding:13px 14px;font-size:12.5px;color:var(--gray);background:#fbfbfc}
+.av-n b{display:block;color:var(--navy);font-size:13.5px;font-weight:600}
+.av-c{padding:13px 14px}
+.av-c .vo{font-weight:500;color:var(--navy);margin:0 0 6px;line-height:1.8}
+
+.av-c .vis{color:var(--gray);font-size:15px;margin:0;line-height:1.8}
+.av-c .vis::before{content:"صورة: ";font-size:13px}
+.av-c .scr{color:var(--gray);font-size:15px;margin:0;line-height:1.8}
+.av-c .scr::before{content:"نص على الشاشة: ";font-size:13px}
+.av-foot{font-size:13px;color:var(--gray);padding:10px 2px 0;margin:0}
+
+/* prose sample */
 .body-text p{margin:0 0 16px}
 .body-text .line-q{font-weight:500;color:var(--navy)}
 
-/* script scenes */
-.scenes{border-top:1px solid var(--line);margin-top:4px}
-.scene{padding:16px 0;border-bottom:1px solid var(--line)}
-.scene:last-child{border-bottom:0;padding-bottom:0}
-.scene-top{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--gray);margin-bottom:6px}
-.scene-top .n{font-weight:600;color:var(--navy)}
-.said{margin:0 0 6px;font-weight:500;color:var(--navy);line-height:1.8}
-.shown{margin:0;color:var(--gray);font-size:15px;line-height:1.8}
+/* reach strip */
+.reach{margin:34px 0 0;padding:20px 24px;background:var(--soft);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.reach p{margin:0;font-size:15.5px;color:#33404f}
+.reach .btn{padding:10px 20px;font-size:15px}
 
 /* services */
-.svc{list-style:none;margin:0;padding:0}
-.svc li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:17px 0;border-bottom:1px solid var(--line);font-size:17px}
-.svc li:first-child{padding-top:0}
-.svc .price{color:var(--navy);font-weight:700;white-space:nowrap;font-size:19px;letter-spacing:1px}
-.svc-note{color:var(--gray);font-size:15px;margin-top:22px;line-height:1.85}
+.svc{border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-bottom:18px}
+.svc h3{font-size:1.12rem;margin-bottom:4px}
+.svc .who{font-size:14px;color:var(--gray);margin:0 0 14px}
+.svc ul{margin:0;padding:0;list-style:none}
+.svc ul li{position:relative;padding-right:18px;margin:0 0 7px;font-size:15.5px;line-height:1.8;color:#33404f}
+.svc ul li::before{content:"·";position:absolute;right:2px;top:-2px;color:var(--navy);font-weight:700}
+.svc .turn{font-size:14px;color:var(--gray);margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.svc-note{font-size:15px;color:var(--gray);line-height:1.85;margin:6px 0 0;border-right:2px solid var(--line);padding-right:14px}
+.other{margin-top:34px}
+.other h3{font-size:1rem;margin-bottom:6px}
+.other p{font-size:14.5px;color:var(--gray);margin-bottom:14px}
+.price-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.price-list li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.price-list .price{color:var(--navy);font-weight:600;white-space:nowrap;font-size:15px}
 
+/* steps */
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:0 54px 26px 0;border-right:1px solid var(--line);margin-right:17px}
+.steps li:last-child{border-right:0;padding-bottom:0}
+.steps li::before{
+  content:counter(s);position:absolute;right:-17px;top:2px;width:34px;height:34px;border-radius:50%;
+  background:#fff;border:1.5px solid var(--navy);color:var(--navy);
+  font-family:Tajawal,sans-serif;font-weight:700;font-size:15px;display:grid;place-items:center;
+}
+.steps h4{font-size:1.02rem;margin-bottom:4px}
+.steps p{font-size:15.5px;color:#33404f;margin:0}
 
-.svc li.lead{display:block;border:1px solid var(--navy);border-radius:12px;padding:22px 24px;margin:0 0 20px}
-.svc .lead-top{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
-.svc .lead-top h3{font-size:1.15rem}
-.svc .lead .price{font-size:23px}
-.svc .lead-detail{color:var(--gray);font-size:15px;margin:10px 0 0;line-height:1.8}
+/* projects (visually separate) */
+.projects{background:var(--soft);border-top:1px solid var(--line)}
+.proj{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-bottom:16px}
+.proj-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin-bottom:4px}
+.proj-head h4{font-size:1.1rem}
+.proj .k2{font-size:14px;color:var(--gray);margin:0 0 12px}
+.proj .k2 a{text-decoration:none;border-bottom:1px solid #c8ced8;word-break:break-all}
+.proj .k2 a:hover{border-bottom-color:var(--navy)}
+.proj p{font-size:15.5px;line-height:1.85}
+.proj .split{color:var(--gray);font-size:14px;margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
 
-/* projects */
-.proj{padding:20px 0;border-bottom:1px solid var(--line)}
-.proj:last-child{border-bottom:0;padding-bottom:0}
-.proj h3{font-size:1.05rem;display:inline-block;margin-left:8px}
-.proj p{color:var(--gray);font-size:15px;margin:4px 0 0}
-.proj a{text-decoration:none;border-bottom:1px solid #c8ced8}
-.proj a:hover{border-bottom-color:var(--navy)}
+/* about */
+.about p{font-size:17px;line-height:1.95;max-width:40rem}
 
 /* contact */
 .contact-list{list-style:none;margin:0;padding:0}
 .contact-list li{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;display:flex;gap:14px;align-items:baseline}
 .contact-list li:first-child{padding-top:0}
-.contact-list .lbl{color:var(--gray);font-size:15px;min-width:70px}
+.contact-list .lbl{color:var(--gray);font-size:15px;min-width:66px}
 .contact-list a{text-decoration:none;border-bottom:1px solid #c8ced8}
 .contact-list a:hover{border-bottom-color:var(--navy)}
-footer{padding:44px 0 56px;border-top:1px solid var(--line);color:var(--gray);font-size:13.5px;line-height:1.8}
+footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--gray);font-size:13.5px;line-height:1.85}
 
-@media (max-width:520px){
+
+/* three answers */
+.answers-sec{padding:0 0 58px}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ans{border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:#fff}
+.ans h3{font-size:15px;margin-bottom:6px}
+.ans p{font-size:14.5px;color:var(--gray);line-height:1.8;margin:0}
+
+/* collapsible script */
+.av details{border-top:1px solid var(--line)}
+.av summary{
+  padding:11px 14px;cursor:pointer;font-size:14px;color:var(--navy);background:var(--soft);
+  list-style:none;font-weight:500;
+}
+.av summary::-webkit-details-marker{display:none}
+.av summary::after{content:" +";color:var(--gray)}
+.av details[open] summary::after{content:" −"}
+.av details[open] summary{border-bottom:1px solid var(--line)}
+
+@media (max-width:560px){
+  .answers{grid-template-columns:1fr;gap:10px}
+  .ans{padding:16px 18px}
+}
+
+@media (max-width:560px){
   body{font-size:16px}
   .wrap{padding:0 20px}
-  .hero{padding:68px 0 52px}
-  .tagline{font-size:17.5px}
-  .sec{padding:46px 0}
-  .card{padding:22px;border-radius:10px}
-  .btns{flex-direction:column;align-items:stretch;margin-top:32px}
+  .nav{display:none}
+  .hero{padding:48px 0 44px}
+  .lead{font-size:17.5px}
+  .facts{font-size:13.5px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:24px}
+  .facts span{padding:0;border-left:0}
+  .sec{padding:44px 0}
+  .case,.svc,.proj{padding:20px 18px;border-radius:10px}
+  .btns{flex-direction:column;align-items:stretch;margin-top:26px}
   .btn{text-align:center;padding:14px 20px}
-  .svc li{font-size:16px}
-  .svc .price{font-size:15px}
+  .av-head,.av-row{grid-template-columns:64px 1fr}
+  .av-n{padding:11px 10px}
+  .av-c{padding:11px 12px}
+  .reach{flex-direction:column;align-items:flex-start;padding:18px}
+  .reach .btn{width:100%;text-align:center}
+  .steps li{padding-right:46px;margin-right:14px}
+  .steps li::before{right:-14px;width:28px;height:28px;font-size:13px}
+  .price-list li{font-size:15px}
 }
-
-@media (max-width:520px){
-  .svc li.lead{padding:18px 20px}
-  .svc .lead .price{font-size:18px}
-}
-
 </style>
 </head>
 <body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="#">يوسف عمر</a>
+    <div class="top-right">
+      <nav class="nav">
+        <a href="#ads">أعمالي</a>
+        <a href="#services">الخدمات</a>
+        <a href="#projects">مشاريع رقمية</a>
+        <a href="#about">عني</a>
+      </nav>
+      <a class="btn btn-wa" href="https://wa.me/201233301436">واتساب</a>
+    </div>
+  </div>
+</div>
+
 <header class="hero">
   <div class="wrap">
-    <h1>بكتب البوست أو السيرة اللي بتخلي العميل يكمّل قراية بدل ما يقفل الصفحة.</h1>
-    <p class="tagline">بوست لصفحة مركز رياضي أو بيزنس في السويس، أو سيرة مبنية على إعلان الوظيفة، مع فحص قراءتها في نظام الفرز — تسليم من ٢٤ إلى ٤٨ ساعة، وأول نسخة بتشوفها قبل ما تدفع.</p>
-    <div class="btns">
-      <a class="btn btn-wa" href="https://wa.me/201233301436">كلّمني على واتساب</a>
-      <a class="btn" href="#samples">شوف نماذج كتابتي</a>
+    <p class="eyebrow">كاتب سكريبتات ومحتوى · لأصحاب القنوات وصناع المحتوى</p>
+    <h1>الفيديو بيقف عند التانية التالتة. والبوست بيتقفل بعد أول سطر. نفس المشكلة.</h1>
+    <p class="lead">بكتب السكريبت والمحتوى اللي بيخلي الواحد يكمّل: أول تلات ثواني فيها حاجة تمنع الإصبع، وكل سطر بيشد اللي بعده، وآخر حاجة طلب واحد واضح. فيديو، إعلان، أو بوست على صفحة. مكتوب بصوت اللي هيقوله، مش بصوت حد بيقرا ورقة.</p>
+    <div class="facts">
+      <span><b>٥ إلى ٧ مشاهد</b> للفيديو الواحد</span>
+      <span><b>٦٠ ثانية</b> أو ٣٠ على حسب المنصة</span>
+      <span><b>تعديلين</b> مش «لحد ما ترضى»</span>
+      <span><b>٢٤ إلى ٤٨ ساعة</b> تسليم</span>
     </div>
+    <div class="btns">
+      <a class="btn btn-wa" href="https://wa.me/201233301436">ابعت فكرة الفيديو على واتساب</a>
+      <a class="btn" href="#ads">شوف الشغل</a>
+    </div>
+    <p class="micro">أول حاجة بتوصلك مش عرض سعر: خمس أسطر للفيديو (الافتتاحية، النقطة، الرقم، الآخر، الطلب). تقراها ولو مش عاجباك، مفيش حاجة عليك.</p>
   </div>
 </header>
 
-<main>
-<section class="sec" id="samples">
+<section class="answers-sec">
   <div class="wrap">
-    <h2>نماذج الكتابة</h2>
-
-    <article class="card">
-      <h3>دروس سباحة للكبار</h3>
-      <p class="meta">بوست سوشيال ميديا · ١٣٧ كلمة</p>
-      <p class="note">الفكرة: قلبت السؤال من «إزاي أعوم؟» لـ«إيه اللي مخلي راجل عنده ٣٠ سنة مصدق إنه مش هيعرف؟». السبب الحقيقي اللي سميته مش الحركة، ده الاقتناع اللي قعد معاه سنين.</p>
-      <div class="body-text">
-        <p class="line-q">«هو الكورس ده للكبار؟»</p>
-        <p>السؤال ده بيوصلنا كل يوم. وأغلب اللي بيسأله بيسأله وهو عارف الإجابة. بيسأل عشان يتطمن.</p>
-        <p>واحد منهم قال لي إنه بيقفل عينه تحت المية من غير ما يقرر، وقال الجملة دي وهو بيضحك.</p>
-        <p>الحوض ١٤٠ سم، يعني واقف على رجلك المية عند صدرك. العمق ده مش هتغرق فيه.</p>
-        <p>الحركة مش المشكلة. الحركة بتتعلم في حصة. المشكلة إن واحد قعد ٣٠ سنة بيقول لنفسه «أنا مش بعرف أعوم»، ولما بيدخل الحوض بيتصرف على الأساس ده.</p>
-        <p>بنبدأ بوشك في المية وتنفس. عشر دقايق، أول حصتين. الدراعات بتيجي بعدها لوحدها.</p>
-        <p>المجموعة ٤ أشخاص. فيه مواعيد ٦ الصبح للناس اللي رايحة الشغل بعدها، وفيه السبت للطلبة. ومواعيد رمضان بنعلنها لوحدها كل سنة.</p>
-        <p>مفيش حصة تجريبية مجانية. اللي بيدخل حصة تجريبية بيدخل بيتفرج. أول حصة بفلوس زي أي حصة، ولو مش عاجبك بعدها سيبها.</p>
-        <p>ابعت «كبار» على الواتس.</p>
+    <div class="answers">
+      <div class="ans">
+        <h3>بتقدم إيه</h3>
+        <p>سكريبتات فيديو ومحتوى: إعلاني، وثائقي، وسوشيال ميديا. من الفكرة لجدول المشاهد اللي بيتصوّر على طول.</p>
       </div>
-    </article>
-
-    <article class="card">
-      <h3>سلك شاحن</h3>
-      <p class="meta">سكريبت فيديو ٣٠ ثانية · ٦ مشاهد</p>
-      <p class="note">الفكرة: الشرير في السكريبت مش «الحظ» ولا «السلك الرخيص» بشكل عام — ده السخونة في الراس. وبدأت من الدليل اللي في درج أي حد بدل ما أبدأ بوصف المنتج.</p>
-      <div class="scenes">
-        <div class="scene">
-          <div class="scene-top"><span class="n">مشهد ١</span><span>٣ ث</span></div>
-          <p class="said">«كل سلك عندك مات في نفس المكان».</p>
-          <p class="shown">تلات سلوك في درج، كلهم مقطوعين عند الراس.</p>
-        </div>
-        <div class="scene">
-          <div class="scene-top"><span class="n">مشهد ٢</span><span>٤ ث</span></div>
-          <p class="said">«مش من الشد. من السخونة».</p>
-          <p class="shown">إيد بتلمس راس السلك وهو في الفيش، وتسحب إيدها بسرعة.</p>
-        </div>
-        <div class="scene">
-          <div class="scene-top"><span class="n">مشهد ٣</span><span>٦ ث</span></div>
-          <p class="said">«الراس الرخيصة بتسخن، والسخونة بتاكل العزل من جوه. وإنت مش شايف ده إلا لما بيقطع».</p>
-          <p class="shown">كلوز على العزل عند الراس، فيه بقعة غامقة.</p>
-        </div>
-        <div class="scene">
-          <div class="scene-top"><span class="n">مشهد ٤</span><span>٥ ث</span></div>
-          <p class="said">«راس السلك ده نحاس قطعة واحدة. مفيش لحام بيتحرك».</p>
-          <p class="shown">السلك بيتلف في الإيد والراس ثابتة.</p>
-        </div>
-        <div class="scene">
-          <div class="scene-top"><span class="n">مشهد ٥</span><span>٥ ث</span></div>
-          <p class="said">«١٥٠ جنيه. والضمان ٦ شهور على الراس، مش على السلك كله».</p>
-          <p class="shown">السلك على الترابيزة جنب موبايل بيشحن.</p>
-        </div>
-        <div class="scene">
-          <div class="scene-top"><span class="n">مشهد ٦</span><span>٧ ث</span></div>
-          <p class="said">«لو الراس سخنت في إيدك، رجّعه. من غير فاتورة، ومن غير كلام كتير».</p>
-          <p class="shown">إيد بتسلّم السلك على الكاشير، والكاشير بيمد إيده.</p>
-        </div>
+      <div class="ans">
+        <h3>ليه أنا</h3>
+        <p>كل نموذج تحت مكتوب جنبه حالته ورقم تسليمه، ومفيش شغل مش بتاعي. وأول حاجة بتشوفها خمس أسطر قبل أي فلوس.</p>
       </div>
-    </article>
-
-    <article class="card">
-      <h3>صفحة «عنّي»</h3>
-      <p class="meta">نبذة تعريفية · ١٠٠ كلمة</p>
-      <p class="note">الفكرة: قرّبت بين حاجتين بعيدين — الوقوف على حرف الحوض والكتابة — وطلعت من الاتنين سبب واحد، بدل ما أعدد مهارات.</p>
-      <div class="body-text">
-        <p>اسمي يوسف عمر خطاب علي. عندي ٢٠ سنة.</p>
-        <p>بدرّب سباحة. ولما بقف على حرف الحوض، اللي قدامي مش محتاج يعرف إني فاهم. محتاج يطمن. والكلام مش بيطمن حد، عشان كده بقف قصاده وأعمله.</p>
-        <p>الكتابة فيها حاجة من ده. القارئ مش هيكمل لأني بكتب كويس، هيكمل لأن في سطر خلاه عايز يعرف الباقي. أو مش هيكمل، وده بيحصل كتير.</p>
-        <p>بكتب بالمصري. بالفصحى ببان حد تاني، وده مش هيفيد حد.</p>
-        <p>بحب التفصيلة اللي مش لازمة: اسم الشارع، تمن الكوباية.</p>
-        <p>بمسح أكتر مما بكتب. أول سطر عادة بيطلع بعد العاشر.</p>
-        <p>بدور على شغل أكتب فيه كل يوم.</p>
+      <div class="ans">
+        <h3>إزاي نبدأ</h3>
+        <p>تلات سطور على الواتساب: الفيديو عن إيه، لمين، وهيتنشر فين. وأول رد فيه رقم واحد ومدة تسليم.</p>
       </div>
-    </article>
-
-    <p class="meta" style="margin-top:18px">النموذجان الأول والتاني مكتوبين على بريفين متخيلين. النبذة عن صاحب النماذج نفسه.</p>
+    </div>
   </div>
 </section>
+
+<main>
+
+<section class="sec" id="ads">
+  <div class="wrap">
+    <h2>سكريبتات إعلانية</h2>
+    <p class="sec-intro">إعلانات لصفحات بتبيع حاجة. جنب كل واحد مكتوب حالته: شغل على إعلان حقيقي منشور، أو عينة على بريف متخيل.</p>
+    <article class="case">
+        <div class="case-head">
+          <h4>سكريبت إعلان: فني تكييف وعزل</h4>
+          <span class="chip chip-real">إعلان حقيقي · مفيش دفع</span>
+        </div>
+        <p class="case-meta">٧ مشاهد · ٦٠ ثانية · تعديلين · تسليم من ٢٤ إلى ٤٨ ساعة</p>
+        <dl class="k">
+          <dt>الفكرة</dt>
+          <dd>البقعة اللي تحت التكييف مش من المية. دي فاتورة جاية بعد سنة.</dd>
+          <dt>المطلوب</dt>
+          <dd>إعلان ٦٠ ثانية لصفحة فني تكييف وعزل. صاحب الصفحة كان كاتب في إعلانه «١٠٠ جنيه للمتر»، وكان بيبيع السعر من غير ما يقول العميل بيدفع تمن إيه.</dd>
+          <dt>الجمهور</dt>
+          <dd>حد عنده شقة جديدة أو بيصلّح حمام، وبيسأل على السعر قبل أي حاجة تانية.</dd>
+          <dt>طريقة التفكير</dt>
+          <dd>الخطاف من عرضه هو مش من خدمتي، والسعر اتقال في أول ٦ ثواني. حاجة واحدة بس في الفيديو: اللي جوه الحيطة. فيه مشهد من غير كلام خالص، والاعتراض («غالي» و«مش فاضي») اتقفل جوه السكريبت مش في الرد. وآخر حاجتين طلبين مفصولين: واحد لمين جاهز وواحد لمين لسه.</dd>
+        </dl>
+        <div class="av">
+          <div class="av-head"><div>المشهد</div><div>الصورة والصوت</div></div>
+          <div class="av-row"><div class="av-n"><b>١</b>٠–٦ ث</div><div class="av-c">
+            <p class="vo">«١٠٠ جنيه للمتر. السعر ده بيقولك المتر بكام، ومش بيقولك جواه إيه.»</p>
+            <p class="vis">إيد بتمسح بقعة رطوبة تحت التكييف.</p></div></div><div class="av-row"><div class="av-n"><b>٢</b>٦–١٤ ث</div><div class="av-c">
+            <p class="vo">«اللي جوه هو اللي بيطلع بعد سنة على شكل بقعة زي دي. وهو اللي هتدفع تمنه تاني.»</p>
+            <p class="vis">كادر قريب على الدهان منتفخ حوالين البقعة.</p></div></div><details class="more"><summary>اقرا السكريبت كامل · باقي ٥ مشاهد</summary><div class="av-row"><div class="av-n"><b>٣</b>١٤–٢٢ ث</div><div class="av-c">
+            <p class="scr">«من هنا، مفيش حد شايف حاجة.»</p>
+            <p class="vis">ماسورة بتتحط في مجرى الحيطة، والجبس بيتقفل عليها. مفيش كلام، صوت الجبس بس.</p></div></div><div class="av-row"><div class="av-n"><b>٤</b>٢٢–٣٢ ث</div><div class="av-c">
+            <p class="vo">«لما تيجي تصلّح، مش هتدهن. هتكسر، وتطلع اللي جوه، وتظبطه، وتقفل وتدهن. يعني تدفع تاني، على شغل انت دفعته خلاص.»</p>
+            <p class="vis">فني بيكسر الحيطة بمفك، والدهان بيتطاير.</p></div></div><div class="av-row"><div class="av-n"><b>٥</b>٣٢–٤٢ ث</div><div class="av-c">
+            <p class="vo">صوت العميل: «الماسورة نوعها إيه؟» (سكتة) «العزل سماكته كام؟» (سكتة) «والخط، هيتفرّغ بمكنة قبل ما يتشحن؟»</p>
+            <p class="vis">العميل واقف مع الفني قدام الحيطة.</p></div></div><div class="av-row"><div class="av-n"><b>٦</b>٤٢–٥٢ ث</div><div class="av-c">
+            <p class="vo">«اللي يجاوب التلاتة دول في دقيقة، ده اللي يشتغل في بيتك. واللي يقولك كله تمام ويغيّر الموضوع، خلصت. تلات أسئلة، دقيقة واحدة، أرخص من حيطة تتكسر بعد سنة.»</p>
+            <p class="vis">الفني بيرد، أو بيغيّر الكلام.</p></div></div><div class="av-row"><div class="av-n"><b>٧</b>٥٢–٦٠ ث</div><div class="av-c">
+            <p class="vo">«مش عندك بقعة دلوقتي؟ احفظ الفيديو، هتحتاجه.» ثم «عندك؟ ابعت الصورة على واتساب.»</p>
+            <p class="vis">موبايل بيصوّر بقعة. النص المكتوب بيظهر مع آخر جملة.</p></div></div></details></div>
+        <p class="av-foot">العرض في الثانية ٠ · الطلب المباشر في الثانية ٥٨ · مفيش سعر لخدمتي في السكريبت</p>
+        <p class="role"><b>دوري:</b> كتبت السكريبت كامل كرد على إعلانه المنشور، بجدول المشاهد وأرقام التسليم، من غير ما أطلب منه حاجة الأول. محصلش اتفاق ولا دفع، فمش مكتوب هنا إنه عميل.</p>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <h4>سكريبت إعلان: سلك شاحن</h4>
+          <span class="chip chip-spec">نموذج تجريبي · بريف افتراضي</span>
+        </div>
+        <p class="case-meta">٦ مشاهد · ٣٠ ثانية · تعديلين</p>
+        <dl class="k">
+          <dt>الفكرة</dt>
+          <dd>الشرير في السكريبت مش «الحظ» ولا «السلك الرخيص» بشكل عام، ده السخونة في الراس.</dd>
+          <dt>المطلوب</dt>
+          <dd>٣٠ ثانية لمنتج بسيط في إيد أي حد، وسعره ١٥٠ جنيه وضمانه ٦ شهور على الراس.</dd>
+          <dt>الجمهور</dt>
+          <dd>حد بيشحن موبايله كل يوم ومش فارق معاه اسم البراند.</dd>
+          <dt>طريقة التفكير</dt>
+          <dd>بدأت من الدليل اللي في درج أي حد (تلات سلوك مقطوعين في نفس المكان) بدل ما أبدأ بوصف المنتج. كل مشهد بيبني على اللي قبله، ومفيش جملة بتقدر تشيلها من غير ما السكريبت يسقط.</dd>
+        </dl>
+        <div class="av">
+          <div class="av-head"><div>المشهد</div><div>الصورة والصوت</div></div>
+          <div class="av-row"><div class="av-n"><b>١</b>٣ ث</div><div class="av-c">
+            <p class="vo">«كل سلك عندك مات في نفس المكان.»</p>
+            <p class="vis">تلات سلوك في درج، كلهم مقطوعين عند الراس.</p></div></div><div class="av-row"><div class="av-n"><b>٢</b>٤ ث</div><div class="av-c">
+            <p class="vo">«مش من الشد. من السخونة.»</p>
+            <p class="vis">إيد بتلمس راس السلك وهو في الفيش، وتسحب إيدها بسرعة.</p></div></div><details class="more"><summary>اقرا السكريبت كامل · باقي ٤ مشاهد</summary><div class="av-row"><div class="av-n"><b>٣</b>٦ ث</div><div class="av-c">
+            <p class="vo">«الراس الرخيصة بتسخن، والسخونة بتاكل العزل من جوه. وإنت مش شايف ده إلا لما بيقطع.»</p>
+            <p class="vis">كلوز على العزل عند الراس، فيه بقعة غامقة.</p></div></div><div class="av-row"><div class="av-n"><b>٤</b>٥ ث</div><div class="av-c">
+            <p class="vo">«راس السلك ده نحاس قطعة واحدة. مفيش لحام بيتحرك.»</p>
+            <p class="vis">السلك بيتلف في الإيد والراس ثابتة.</p></div></div><div class="av-row"><div class="av-n"><b>٥</b>٥ ث</div><div class="av-c">
+            <p class="vo">«١٥٠ جنيه. والضمان ٦ شهور على الراس، مش على السلك كله.»</p>
+            <p class="vis">السلك على الترابيزة جنب موبايل بيشحن.</p></div></div><div class="av-row"><div class="av-n"><b>٦</b>٧ ث</div><div class="av-c">
+            <p class="vo">«لو الراس سخنت في إيدك، رجّعه. من غير فاتورة، ومن غير كلام كتير.»</p>
+            <p class="vis">إيد بتسلّم السلك على الكاشير، والكاشير بيمد إيده.</p></div></div></details></div>
+        <p class="av-foot">العرض في الثانية ٠ · الضمان في المشهد ٥ · الطلب في المشهد الأخير</p>
+        <p class="role spec"><b>الحالة:</b> نموذج تجريبي على بريف افتراضي، كتبته عشان أوري شكل السكريبت في المنتجات قبل ما يبقى عندي عميل فيها. البراند مش حقيقي.</p>
+      </article>
+  </div>
+</section>
+
+<section class="sec" id="comedy">
+  <div class="wrap">
+    <h2>سكريبتات كوميدية</h2>
+    <p class="sec-intro">سكتشات لحسابات وشلل تيك توك. الضحك من الموقف والتصرف، مش من إيفيه في آخر سطر.</p>
+
+        <article class="case">
+      <div class="case-head">
+        <h4>سكتش: الضحك ده مش طبيعي</h4>
+        <span class="chip chip-spec">نموذج تجريبي · بريف افتراضي</span>
+      </div>
+      <p class="case-meta">٧ مشاهد · ٦٠ ثانية · ٤ شخصيات · تيك توك</p>
+      <dl class="k">
+        <dt>الفكرة</dt>
+        <dd>اللي ورا الكاميرا عايز يبقى قدامها، فبياخد مكان اللي كان بيحكي، وبيكسر اللقطة اللي كان هو بيصوّرها.</dd>
+        <dt>المطلوب</dt>
+        <dd>سكتش ٦٠ ثانية لشلة من أربعة، على تيك توك، من غير إيفيهات. الضحك يطلع من التصرف.</dd>
+        <dt>الجمهور</dt>
+        <dd>شلة أو حساب كوميدي بيعمل مواقف من يومهم، وجمهوره بيتفرج على التصرف مش على النكتة.</dd>
+        <dt>طريقة التفكير</dt>
+        <dd>الدافع بيتشاف مش بيتقال: من أول مشهد إيده بتظبط ياقته وبعدها بيبص على انعكاسه في شاشة التلفزيون. بعدها بيدخل الكادر ويضحك كأنه معاهم، فلما التلاتة يسكتوا ويبصوا له بيقول جملته وهو بيبص للكاميرا، يعني بيغطي على اللي عمله مش بيعلّمهم. المشهد التالت بيصعّد بصرياً: التلاتة بيقلدوا ضحكته في نفس الوقت. المشهدين الخامس والسادس بيقلبوا السلطة: كريم بيقعد ورا الكاميرا وبيقوله «من الأول». والنهاية جسدية: إيد سيف بترفع في الهوا فبتخبط الكاميرا، والكاميرا بتقع، وكريم هو اللي بيقول آخر سطر وهو منحني على العدسة، بنفس نبرة سيف في أول الفيديو.</dd>
+      </dl>
+      <div class="av">
+        <div class="av-head"><div>المشهد</div><div>الصورة والصوت</div></div>
+        <div class="av-row"><div class="av-n"><b>١</b>٠–٥ ث</div><div class="av-c">
+          <p class="vo">سيف من ورا الكاميرا: «استنى.»</p>
+          <p class="vis">تلاتة على كنبة بيضحكوا بجد على حكاية كريم. الكاميرا على ترابيزة صغيرة جانب الكنبة، وسيف واقف جانبها وإيده على زرار التصوير. إيده بتروح تظبط ياقته وشعره بسرعة، وبعدين بيبص على انعكاسه في شاشة التلفزيون السودة ورا الكنبة، وبيرجع يظبط الكاميرا.</p></div></div>
+        <div class="av-row"><div class="av-n"><b>٢</b>٥–١٤ ث</div><div class="av-c">
+          <p class="vo">كريم: «إحنا بنضحك بجد.» سكتة. سيف وهو بيبص للكاميرا: «مفيش حد بيضحك كده.»</p>
+          <p class="vis">سيف بياخد خطوة جوّه الكادر ويقعد على طرف الكنبة، وبيضحك ضحكة كبيرة كأنه معاهم. التلاتة بيسكتوا وبيبصوا له. الكاميرا على وشّه هو، مش عليهم.</p></div></div>
+        <details class="more"><summary>اقرا السكريبت كامل · باقي ٥ مشاهد</summary>
+        <div class="av-row"><div class="av-n"><b>٣</b>١٤–٢٦ ث</div><div class="av-c">
+          <p class="vo">سيف: «بصوا. كده.» وبعدين: «لأ. لأ. مش كده.»</p>
+          <p class="vis">بيعمل الضحكة تاني وهو نصّه جوّه الكادر. التلاتة بيقلدوه في نفس اللحظة: ضحكة واحدة، متزامنة، ومش طبيعية خالص. مينا بيبص لطارق وهو بيكمل ضحك. سيف بيقف تصوير بإيده.</p></div></div>
+        <div class="av-row"><div class="av-n"><b>٤</b>٢٦–٣٦ ث</div><div class="av-c">
+          <p class="vo">سيف: «الضحك من البطن. مش من الزور.» مينا: «هو انت هتعمل إيه؟» سيف: «أنا هقول الحكاية.»</p>
+          <p class="vis">سيف بييجي يقعد على مسند الكنبة جنب كريم، ووشه للكاميرا مش ليهم.</p></div></div>
+        <div class="av-row"><div class="av-n"><b>٥</b>٣٦–٤٦ ث</div><div class="av-c">
+          <p class="vo">سيف للتلاتة اللي بقوا ورا الكاميرا: «قولوا لي إمتى أضحك.» ثم، بعد سكتة: «خلاص. أنا هعرف.»</p>
+          <p class="vis">كريم بيقوم من مكانه. سيف بيقعد مكانه على الكنبة، بياخد نفس، وبيبتسم للكاميرا.</p></div></div>
+        <div class="av-row"><div class="av-n"><b>٦</b>٤٦–٥٤ ث</div><div class="av-c">
+          <p class="vo">سيف: «واحد صاحبي…» ثم بيقف: «مش فاكر.» كريم من ورا الكاميرا: «من الأول.» سيف: «أنا لسه بادئ.» كريم: «من الأول.»</p>
+          <p class="vis">التلاتة ورا الكاميرا بيبصوا لبعض. سيف بيبص للكاميرا، مش ليهم.</p></div></div>
+        <div class="av-row"><div class="av-n"><b>٧</b>٥٤–٦٠ ث</div><div class="av-c">
+          <p class="vo">سيف: «طيب.» وبيبدأ يضحك لوحده ضحك كبير. وبعد وقعة الكاميرا، كريم وهو منحني على العدسة: «استنى. الضحك ده مش طبيعي.»</p>
+          <p class="scr">«الضحك ده مش طبيعي»</p>
+          <p class="vis">إيد سيف بترفع في الهوا وهو بيضحك، فبتخبط الكاميرا اللي على الترابيزة. الكاميرا بتقع على الأرض وبتصوّر السقف. كريم بينحني عليها ويبان في الكادر من فوق، وبيقول جمله بنفس نبرة سيف في أول الفيديو: إيقاف جاف، ملاحظة مش هزار. وسيف لسه بيضحك في الخلفية.</p></div></div>
+        </details>
+      </div>
+      <p class="av-foot">مفيش تعليق صوتي · آخر سطر هو أول سطر، بس من الناحية التانية وبنفس النبرة · الكاميرا في متناول إيد سيف من المشهد الأول، ووقعت بسبب إيده مش بقطع مونتاج</p>
+      <p class="role spec"><b>الحالة:</b> نموذج تجريبي كتبته أنا على بريف افتراضي. الأسماء والشخصيات والموقف كله من عندي، ومفيش عميل ولا مشروع حقيقي وراه.</p>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="docs">
+  <div class="wrap">
+    <h2>سكريبتات وثائقية</h2>
+    <p class="sec-intro">للقنوات اللي بتعمل فيديو طويل. الفيلم كله على خط سرد واحد، والتعليق متقفل على المشاهد والمقابلات.</p>
+    <article class="case">
+        <div class="case-head">
+          <h4>افتتاحية فيلم وثائقي: الباب اللي نصه مفتوح</h4>
+          <span class="chip chip-spec">نموذج تجريبي · بريف افتراضي</span>
+        </div>
+        <p class="case-meta">٥ مشاهد · ٣٨ ثانية · افتتاحية بس</p>
+        <dl class="k">
+          <dt>الفكرة</dt>
+          <dd>الراجل اللي في آخر الشارع بيعرف الشارع من الحاجات اللي بتدخل ورشته، مش من الناس اللي فيه.</dd>
+          <dt>المطلوب</dt>
+          <dd>افتتاحية لفيلم وثائقي على يوتيوب، والفيلم كله ماشي على خط سرد واحد.</dd>
+          <dt>الجمهور</dt>
+          <dd>قناة وثائقية جمهورها بيقعد ١٠ دقايق لو الفيديو شدّه من أول ٣٠ ثانية.</dd>
+          <dt>طريقة التفكير</dt>
+          <dd>الافتتاحية مش تعريف بالفيلم، دي مشهد. مفيش رقم في الافتتاحية، لأن الرقم بيدخل بعد ما المشاهد يبقى عايز يعرف. والتعليق متقفل على المشاهد والمقابلات بدل ما يبقى كلام على صور.</dd>
+        </dl>
+        <div class="av">
+          <div class="av-head"><div>المشهد</div><div>الصورة والصوت</div></div>
+          <div class="av-row"><div class="av-n"><b>١</b>٠–٦ ث</div><div class="av-c">
+            <p class="vo">«في آخر الشارع فيه باب حديد، نصه مفتوح على طول.»</p>
+            <p class="vis">باب حديد نصه مفتوح، جوّه لمبة واحدة.</p></div></div><div class="av-row"><div class="av-n"><b>٢</b>٦–١٤ ث</div><div class="av-c">
+            <p class="vo">«اللي بيدخل من الباب ده بيبقى معاه حاجة محدش عايز يصلّحها.»</p>
+            <p class="vis">إيد بتحط مروحة قديمة على ترابيزة فيها حاجات متشابهة.</p></div></div><details class="more"><summary>اقرا السكريبت كامل · باقي ٣ مشاهد</summary><div class="av-row"><div class="av-n"><b>٣</b>١٤–٢٢ ث</div><div class="av-c">
+            <p class="vo">«وهو مش بيسأل تمنها كام. بيسأل بقالها قد إيه واقفة.»</p>
+            <p class="vis">كادر قريب على عينه وهو بيبص للقطعة، مش بيلف.</p></div></div><div class="av-row"><div class="av-n"><b>٤</b>٢٢–٣٠ ث</div><div class="av-c">
+            <p class="vo">«بيقول إن الشغل اللي بيدخل ده بيعرف منه الشارع.»</p>
+            <p class="vis">يمسك مفك، ويبص للكاميرا لأول مرة.</p></div></div><div class="av-row"><div class="av-n"><b>٥</b>٣٠–٣٨ ث</div><div class="av-c">
+            <p class="vo">«سؤال الفيلم: إيه اللي بيفضل من حاجة لما محدش محتاجها؟»</p>
+            <p class="vis">الكاميرا بتلف على الرفوف.</p></div></div></details></div>
+        <p class="av-foot">مفيش أرقام في الافتتاحية · كل معلومة في الفيلم ليها مصدرها</p>
+        <p class="role spec"><b>الحالة:</b> نموذج تجريبي على بريف افتراضي. الراجل والورشة والشارع مش موجودين، ومفيش قناة ولا مشروع حقيقي ورا الافتتاحية. ومفيش فيها رقم ولا تاريخ ولا معلومة واقعية، فمفيش حاجة فيها محتاجة مصدر: أول رقم في الفيلم بيدخل بعد الافتتاحية، وبيجي هو وكل معلومة معاه بمصدرها.</p>
+      </article>
+  </div>
+</section>
+
+<section class="sec" id="social">
+  <div class="wrap">
+    <h2>محتوى سوشيال</h2>
+    <p class="sec-intro">بوستات لصفحة أو براند. كل بوست بيقفل اعتراض واحد، والأرقام فيه من شغل صاحبه.</p>
+    <article class="case">
+        <div class="case-head">
+          <h4>بوست: دروس سباحة للكبار</h4>
+          <span class="chip chip-spec">نموذج تجريبي · بريف افتراضي</span>
+        </div>
+        <p class="case-meta">١٣٧ كلمة · بوست لصفحة مركز رياضي</p>
+        <dl class="k">
+          <dt>الفكرة</dt>
+          <dd>قلبت السؤال من «إزاي أعوم؟» لـ«إيه اللي مخلي راجل عنده ٣٠ سنة مصدق إنه مش هيعرف؟». السبب الحقيقي مش الحركة، ده الاقتناع اللي قعد معاه سنين.</dd>
+          <dt>المطلوب</dt>
+          <dd>بوست يجاوب على السؤال اللي بيوصلهم كل يوم، ويقفل الاعتراضات (العمق، السن، الحصة التجريبية) في نفس البوست.</dd>
+          <dt>الجمهور</dt>
+          <dd>كبار فوق ٣٠ سنة بيسألوا «هو الكورس ده للكبار؟» وهم عارفين الإجابة.</dd>
+          <dt>طريقة التفكير</dt>
+          <dd>كل فقرة بتقفل اعتراض واحد بس. والعدد الحقيقي (الحوض ١٤٠ سم، المجموعة ٤ أشخاص) أقوى من أي وصف.</dd>
+        </dl>
+        <div class="body-text">
+          <p class="line-q">«هو الكورس ده للكبار؟»</p>
+          <p>السؤال ده بيوصلنا كل يوم. وأغلب اللي بيسأله بيسأله وهو عارف الإجابة. بيسأل عشان يتطمن.</p>
+          <p>واحد منهم قال لي إنه بيقفل عينه تحت المية من غير ما يقرر، وقال الجملة دي وهو بيضحك.</p>
+          <p>الحوض ١٤٠ سم، يعني واقف على رجلك المية عند صدرك. العمق ده مش هتغرق فيه.</p>
+          <p>الحركة مش المشكلة. الحركة بتتعلم في حصة. المشكلة إن واحد قعد ٣٠ سنة بيقول لنفسه «أنا مش بعرف أعوم»، ولما بيدخل الحوض بيتصرف على الأساس ده.</p>
+          <p>بنبدأ بوشك في المية وتنفس. عشر دقايق، أول حصتين. الدراعات بتيجي بعدها لوحدها.</p>
+          <p>المجموعة ٤ أشخاص. فيه مواعيد ٦ الصبح للناس اللي رايحة الشغل بعدها، وفيه السبت للطلبة. ومواعيد رمضان بنعلنها لوحدها كل سنة.</p>
+          <p>مفيش حصة تجريبية مجانية. اللي بيدخل حصة تجريبية بيدخل بيتفرج. أول حصة بفلوس زي أي حصة، ولو مش عاجبك بعدها سيبها.</p>
+          <p>ابعت «كبار» على الواتس.</p>
+        </div>
+        <p class="role spec"><b>الحالة:</b> نموذج تجريبي على بريف افتراضي لمركز رياضي، من واقع شغل التدريب نفسه. المركز مش حقيقي.</p>
+      </article>
+    <div class="reach">
+      <p>عندك فيديو محتاج سكريبت؟ ابعت الفكرة والجمهور والمنصة، وهرد عليك بنفس اليوم.</p>
+      <a class="btn btn-wa" href="https://wa.me/201233301436">واتساب</a>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="services">
   <div class="wrap">
-    <h2>الخدمات والأسعار</h2>
-    <ul class="svc">
-      <li class="lead">
-        <div class="lead-top">
-          <h3>سيرة ذاتية</h3>
-          <span class="price">٢٥٠ جنيه</span>
-        </div>
-        <p class="lead-detail">مبنية على إعلان الوظيفة نفسه، مع فحص إنها اتقرأت في نظام الفرز، وتسليم خلال ٢٤ ساعة.</p>
-      </li>
-      <li><span>تنسيق وتنظيف مستندات — لحد ١٠ صفحات، و١٥ جنيه لكل صفحة زيادة</span><span class="price">١٥٠ جنيه</span></li>
-      <li><span>شيت Excel — ٤٠٠ جنيه للوحة مؤشرات بمعادلات ورسم بياني</span><span class="price">٢٥٠ جنيه</span></li>
-      <li><span>بوستات سوشيال ميديا — باكدج ٥ بوستات</span><span class="price">٤٥٠ جنيه</span></li>
-      <li><span>ترجمة عربي ↔ إنجليزي — لكل ٣٠٠ كلمة</span><span class="price">١٥٠ جنيه</span></li>
-    </ul>
-    <p class="svc-note">الأسعار بالجنيه المصري. التسليم من ٢٤ لـ٤٨ ساعة، وتعديلات مجانية لحد ما يرضى.<br>السعر ثابت ومعلن، ومفيش مفاجآت في الآخر.</p>
-  </div>
-</section>
+    <h2>الخدمات</h2>
+    <p class="sec-intro">كل خدمة لوحدها، ومكتوب فيها بتاخد إيه بالظبط: عدد المشاهد، وعدد التعديلات، والتسليم امتى.</p>
 
-<section class="sec" id="prepay">
-  <div class="wrap">
-    <h2>قبل ما تدفع</h2>
-    <p>قبل ما تدفع أي حاجة: ابعتلي فكرة البوست أو الملف اللي محتاجه، وأنا أعملك أول نسخة كاملة قبل أي فلوس. لو عجبتك، تدفع وتاخدها. لو مش عاجبتك، مفيش حاجة عليك.</p>
-  </div>
-</section>
-
-<section class="sec" id="work">
-  <div class="wrap">
-    <h2>المشاريع</h2>
-    <div class="proj">
-      <h3>مِعيار</h3>
-      <p>موقع عربي مجاني يولّد برامج تدريبية مقنّنة للمدربين في مصر. <a href="https://youssef-omar-eg.github.io/barnamegy/">youssef-omar-eg.github.io/barnamegy</a></p>
+    <div class="svc">
+      <h3>سكريبت فيديو قصير (ريلز وتيك توك)</h3>
+      <p class="who">لصاحب حساب أو شلة بينزّلوا فيديو قصير كل يوم أو كل أسبوع.</p>
+      <ul>
+        <li>خطافين للفيديو الواحد، تختار واحد منهم.</li>
+        <li>جدول مشاهد: الصورة في عمود والصوت في عمود، عشان اللي هيصوّر ميبقاش بيفسر.</li>
+        <li>النص اللي يظهر على الشاشة، ونسخة للكابشن.</li>
+        <li>الطلب في آخر الفيديو، لمين جاهز ولمين لسه.</li>
+      </ul>
+      <p class="turn">٣٠ إلى ٦٠ ثانية · تعديلين · تسليم من ٢٤ إلى ٤٨ ساعة</p>
     </div>
-    <div class="proj">
-      <h3>مِداد</h3>
-      <p>مِعيار: موقع لتوليد البرامج التدريبية منشور على الويب. مِداد: نسخة تجريبية ببيانات وهمية. <a href="https://midad-library.onrender.com">midad-library.onrender.com</a></p>
+
+    <div class="svc">
+      <h3>سكريبت إعلاني</h3>
+      <p class="who">لصفحة بتبيع حاجة وعايزة إعلان بيتفرج عليه لآخره.</p>
+      <ul>
+        <li>العرض والسعر في أول ٦ ثواني، مش في الآخر.</li>
+        <li>الاعتراض اللي هيقوله العميل («غالي»، «مش فاضي»، «هعملها بنفسي») متقفل جوه السكريبت.</li>
+        <li>طلب واحد واضح في آخر ٥ ثواني، وطلب تاني لمين لسه مش جاهز.</li>
+        <li>مفيش سعر لخدمتي جوه السكريبت، السعر بيتقال في الكلام بيني وبينك.</li>
+      </ul>
+      <p class="turn">٣٠ إلى ٦٠ ثانية · تعديلين · تسليم من ٢٤ إلى ٤٨ ساعة</p>
+    </div>
+
+    <div class="svc">
+      <h3>سكريبت وثائقي</h3>
+      <p class="who">لقناة على يوتيوب بتعمل فيديو طويل.</p>
+      <ul>
+        <li>خط سرد واحد للفيلم كله، وافتتاحية من أول ٣٠ ثانية.</li>
+        <li>كل معلومة في الفيلم مربوطة بمصدرها.</li>
+        <li>التعليق متقفل على المشاهد والمقابلات، مش كلام على صور.</li>
+        <li>الفيلم مقسوم على مشاهد بصوت وصورة، وكل مشهد شايل حاجة.</li>
+      </ul>
+      <p class="turn">السعر على حسب طول الفيلم وعدد الحلقات · تعديلين · المواعيد بتتفق قبل ما أبدأ</p>
+    </div>
+
+    <div class="svc">
+      <h3>سكريبت كوميدي</h3>
+      <p class="who">لحساب أو شلة بتعمل كوميديا من المواقف اليومية.</p>
+      <ul>
+        <li>سكتش بشخصيات ومواقف، والضحك من التصرف مش من الإيفيه.</li>
+        <li>حوار مكتوب زي ما بيتقال، مفيش جملة مش هتقولها في حياتك.</li>
+        <li>الآخر بيكشف الشخصية من غير تعليق عليها.</li>
+      </ul>
+      <p class="turn">٤٥ إلى ٦٠ ثانية · تعديلين · تسليم من ٢٤ إلى ٤٨ ساعة</p>
+    </div>
+
+    <div class="svc">
+      <h3>محتوى سوشيال ميديا</h3>
+      <p class="who">لصفحة أو براند بينزّل بوستات.</p>
+      <ul>
+        <li>بوستات مكتوبة على الجمهور اللي انت عايزه، مش كلام عام.</li>
+        <li>كل بوست بيقفل اعتراض واحد.</li>
+        <li>الأرقام والتفاصيل من شغلك انت، مش من الخيال.</li>
+      </ul>
+      <p class="turn">باكدج ٥ بوستات (٤٥٠ جنيه) · تعديلين على البوست · التسليم من ٢٤ إلى ٤٨ ساعة</p>
+    </div>
+
+    <p class="svc-note">الأسعار مش منشورة هنا على قصد. الرقم بيتحدد على عدد الفيديوهات ومدة كل واحد، وأول رد عليك فيه رقم واحد ومدة تسليم وعدد تعديلات، في نفس اليوم. مفيش «هقولك بعدين».</p>
+
+    <div class="reach">
+      <p>ابعت عدد الفيديوهات ومدة كل واحد، وهرد عليك برقم واحد ومدة تسليم.</p>
+      <a class="btn btn-wa" href="https://wa.me/201233301436">واتساب</a>
+    </div>
+
+    <div class="other">
+      <h3>خدمات تانية لسه بشتغلها</h3>
+      <p>مش هي شغلي الأساسي، بس لو محتاجها موجودة.</p>
+      <ul class="price-list">
+        <li><span>سيرة ذاتية مبنية على إعلان الوظيفة</span><span class="price">٢٥٠ جنيه</span></li>
+        <li><span>تنسيق وتنظيف مستندات، لحد ١٠ صفحات، و١٥ جنيه لكل صفحة زيادة</span><span class="price">١٥٠ جنيه</span></li>
+        <li><span>شيت إكسل، ولوحة مؤشرات بمعادلات ورسم بياني (٤٠٠ جنيه)</span><span class="price">٢٥٠ جنيه</span></li>
+        <li><span>ترجمة عربي ↔ إنجليزي، لكل ٣٠٠ كلمة</span><span class="price">١٥٠ جنيه</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <h2>إزاي بنشتغل</h2>
+    <ol class="steps">
+      <li>
+        <h4>تبعت الفكرة</h4>
+        <p>الفيديو عن إيه، لمين، وهيتنشر فين. مش محتاج بريف مرتب، تلات سطور كفاية.</p>
+      </li>
+      <li>
+        <h4>برد عليك برقم</h4>
+        <p>رقم واحد، ومدة تسليم، وعدد تعديلات. قبل ما أبدأ كتابة، مش بعدها.</p>
+      </li>
+      <li>
+        <h4>خمس أسطر الأول</h4>
+        <p>الافتتاحية، النقطة، الرقم، الآخر، والطلب. لو الخمس أسطر مش شغالين، المشاهد مش هتنقذهم.</p>
+      </li>
+      <li>
+        <h4>أكمّل وأسلّم</h4>
+        <p>جدول المشاهد كامل بصوت وصورة، وتسليم من ٢٤ إلى ٤٨ ساعة، وتعديلين على حسابي.</p>
+      </li>
+    </ol>
+    <div class="reach">
+      <p>الخطوة الأولى تلات سطور على الواتساب.</p>
+      <a class="btn btn-wa" href="https://wa.me/201233301436">ابعت دلوقتي</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec projects" id="projects">
+  <div class="wrap">
+    <h2>مشاريع رقمية</h2>
+    <p class="sec-intro">دي حاجة تانية غير الكتابة، ومفصولة عنها على قصد: مواقع وأدوات بنيتها ونزلت على النت فعلاً. لو انت جايلي عشان سكريبت، مش محتاج تقرا القسم ده.</p>
+
+    <article class="proj">
+      <div class="proj-head">
+        <h4>مِعيار</h4>
+        <span class="chip chip-live">منشور</span>
+      </div>
+      <p class="k2">youssef-omar-eg.github.io/barnamegy · <a href="https://youssef-omar-eg.github.io/barnamegy/">افتح الموقع</a></p>
+      <dl class="k"><dt>الفكرة</dt>
+      <dd>موقع عربي مجاني بيدي مدرب الناشئين برنامج تدريبي كامل مقنّن، من غير تسجيل ولا فلوس.</dd></dl>
+      <dl class="k"><dt>المطلوب</dt>
+      <dd>كل تمرين وكل رقم في البرنامج ليه مصدر من اتحاد دولي، والصفحة تتطبع على ورق أبيض وأسود، وتشتغل على الموبايل من غير زووم.</dd></dl>
+      <dl class="k"><dt>الجمهور</dt>
+      <dd>مدرب كرة قدم أو سلة في مصر شغال مع ناشئين من ٦ إلى ١٦ سنة.</dd></dl>
+      <dl class="k"><dt>طريقة التفكير</dt>
+      <dd>الرقم اللي مش متحسب بيتشال. كل بلوك في البرنامج متحسب بالدقايق والشدة، مش مكتوب بالإيد.</dd></dl>
+      <p class="split">دوري: صاحب المشروع، الفكرة ومحتوى التدريب والقرارات. المشروع مجاني ومفيش عميل وراه.</p>
+    </article>
+
+    <article class="proj">
+      <div class="proj-head">
+        <h4>مِداد</h4>
+        <span class="chip chip-spec">نسخة تجريبية</span>
+      </div>
+      <p class="k2"><a href="https://midad-library.onrender.com">midad-library.onrender.com</a></p>
+      <dl class="k"><dt>الفكرة</dt>
+      <dd>مكتبة رقمية عربية بفيها لوحة تحكم محمية بكلمة سر.</dd></dl>
+      <dl class="k"><dt>المطلوب</dt>
+      <dd>نسخة تجريبية تشتغل على النت، ببيانات وهمية، عشان تتشاف قبل ما يبقى فيها محتوى حقيقي.</dd></dl>
+      <dl class="k"><dt>الجمهور</dt>
+      <dd>حد بيدور على كتاب أو مرجع عربي.</dd></dl>
+      <dl class="k"><dt>طريقة التفكير</dt>
+      <dd>النسخة التجريبية بتتكتب على بيانات وهمية، ومفيش حاجة فيها بتدّعي إنها محتوى حقيقي.</dd></dl>
+      <p class="split">دوري: صاحب المشروع. لسه نسخة تجريبية، مش منشور للجمهور.</p>
+    </article>
+
+    <article class="proj">
+      <div class="proj-head">
+        <h4>صفحة مطعم القاهرة ٣٠</h4>
+        <span class="chip chip-real">نموذج · مفيش اتفاق</span>
+      </div>
+      <p class="k2">youssef-omar-eg.github.io/qahira30 · <a href="https://youssef-omar-eg.github.io/qahira30/">افتح الصفحة</a></p>
+      <dl class="k"><dt>الفكرة</dt>
+      <dd>صفحة واحدة فيها عنوان المطعم ومواعيده ورقم الطلب، عشان أي حد يسأل «فين» أو «لحد امتى» يبقى عنده رد جاهز.</dd></dl>
+      <dl class="k"><dt>المطلوب</dt>
+      <dd>مطعم في المقطم، كل حاجته على فيسبوك، ومحتاج حاجة تتبعتله في رسالة.</dd></dl>
+      <dl class="k"><dt>الجمهور</dt>
+      <dd>اللي بيسأل عن المكان والمواعيد قبل ما يقرر يطلب.</dd></dl>
+      <dl class="k"><dt>طريقة التفكير</dt>
+      <dd>كل معلومة في الصفحة من صفحتهم، ومكتوب جنبها إنها منهم. التقييم ٩٤٪ من ٥٩٠ تقييم، ومكتوب إنه منهم مش مننا. اللي مش موجود عندهم (المنيو بالأسعار) سيبته برة بدل ما أخترعه.</dd></dl>
+      <p class="split">دوري: كتبت النصوص وبنيته. الصفحة مكتوب عليها إنها نموذج مش موقعهم الرسمي، ومحصلش اتفاق ولا دفع.</p>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <h2>عني</h2>
+    <div class="about">
+      <p>اسمي يوسف عمر، عندي ٢٠ سنة، من السويس.</p>
+      <p>بكتب بالمصري. بالفصحى ببان حد تاني، وده مش هيفيد حد.</p>
+      <p>بدرّب سباحة، وده اللي علّمني إن الكلام مش بيطمن حد. اللي بيطمن إنك تقف قصاده وتعمله. الكتابة فيها حاجة من ده: القارئ مش هيكمل لأني بكتب كويس، هيكمل لأن في سطر خلاه عايز يعرف الباقي.</p>
+      <p>بمسح أكتر مما بكتب. أول سطر عادةً بيطلع بعد العاشر.</p>
+      <p>بشتغل على مشروعين في نفس الوقت، وبقولك لو معايا مكان ولا لأ قبل ما نبدأ.</p>
     </div>
   </div>
 </section>
@@ -260,13 +675,18 @@ footer{padding:44px 0 56px;border-top:1px solid var(--line);color:var(--gray);fo
     <ul class="contact-list">
       <li><span class="lbl">واتساب</span><a href="https://wa.me/201233301436">01233301436</a></li>
       <li><span class="lbl">إيميل</span><a href="mailto:youssefomar0560@gmail.com">youssefomar0560@gmail.com</a></li>
+      <li><span class="lbl">المكان</span><span>السويس، مصر</span></li>
     </ul>
   </div>
 </section>
+
 </main>
 
 <footer>
-  <div class="wrap">يوسف عمر خطاب علي · السويس، مصر</div>
+  <div class="wrap">
+    يوسف عمر خطاب علي · السويس، مصر
+  </div>
 </footer>
+
 </body>
 </html>
